@@ -497,26 +497,26 @@ def minMaj(v: String, default: String): String = {
 lazy val versions = new {
   val scala213 = "2.13.18"
 
-  val spark = "4.1.1"
+  val spark = "4.1.4"
 
-  val threeTenExtra = "1.8.0"
+  val threeTenExtra = "1.10.0"
 
-  val scalaLogging = "3.9.6"
+  val scalaLogging = "4.0.0-RC1"
   val fastparse    = "3.1.1"
   val scopt        = "4.1.0"
-  val prometheus   = "1.4.3"
+  val prometheus   = "1.9.0"
 
   val hbase  = "2.5.13"
   val hadoop = "3.4.2"
 
-  val netty = "4.2.9.Final"
+  val netty = "4.2.19.Final"
 
   val lucene   = "6.6.0"
   val ignite   = "2.17.0"
   val ehcache  = "3.10.9"
-  val caffeine = "3.2.3"
+  val caffeine = "3.2.4"
 
-  val circe = "0.14.15" // To have same cats version with Spark
+  val circe = "0.14.17" // To have same cats version with Spark
 
   val flyway         = "7.4.0"
   val hikariCP       = "4.0.3"
