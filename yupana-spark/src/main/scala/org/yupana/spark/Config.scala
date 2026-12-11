@@ -17,40 +17,35 @@
 package org.yupana.spark
 
 import org.apache.hadoop.hbase.io.compress.Compression.Algorithm
-
-import org.apache.spark.SparkConf
 import org.yupana.core.TsdbConfig
+import org.yupana.settings.Settings
 
-class Config(@transient val sparkConf: SparkConf) extends TsdbConfig with Serializable {
+class Config(@transient val settings: Settings) extends TsdbConfig with Serializable {
+  val hbaseZookeeper: String = settings("hbase.zookeeper")
+  val hbaseTimeout: Int = settings("analytics.tsdb.rollup-job.hbase.timeout", 900000) // 15 minutes
+  val hbaseNamespace: String = settings("tsdb.hbase.namespace", "default")
 
-  val settings: SparkConfSettings = SparkConfSettings(sparkConf)
+  val addHdfsToConfiguration: Boolean = settings("analytics.jobs.add-hdfs-to-configuration", default = false)
 
-  val hbaseZookeeper: String = sparkConf.get("hbase.zookeeper")
-  val hbaseTimeout: Int = sparkConf.getInt("analytics.tsdb.rollup-job.hbase.timeout", 900000) // 15 minutes
-  val hbaseNamespace: String = sparkConf.getOption("tsdb.hbase.namespace").getOrElse("default")
+  override val extractBatchSize: Int = settings("analytics.tsdb.extract-batch-size", 10000)
 
-  val addHdfsToConfiguration: Boolean =
-    sparkConf.getBoolean("analytics.jobs.add-hdfs-to-configuration", defaultValue = false)
+  override val putBatchSize: Int = settings("analytics.tsdb.put-batch-size", 10000)
 
-  override val extractBatchSize: Int = sparkConf.getInt("analytics.tsdb.extract-batch-size", 10000)
+  override val collectMetrics: Boolean = settings("analytics.tsdb.collect-metrics", default = true)
 
-  override val putBatchSize: Int = sparkConf.getInt("analytics.tsdb.put-batch-size", 10000)
-
-  override val collectMetrics: Boolean = sparkConf.getBoolean("analytics.tsdb.collect-metrics", defaultValue = true)
-
-  override val metricsUpdateInterval: Int = sparkConf.getInt("analytics.tsdb.metrics-update-interval", 30000)
+  override val metricsUpdateInterval: Int = settings("analytics.tsdb.metrics-update-interval", 30000)
 
   override val putEnabled: Boolean = true
 
-  override val maxRegions: Int = sparkConf.getInt("spark.hbase.regions.initial.max", 50)
+  override val maxRegions: Int = settings("spark.hbase.regions.initial.max", 50)
 
-  override val compression: String = sparkConf.getOption("tsdb.hbase.compression").getOrElse(Algorithm.SNAPPY.getName)
+  override val compression: String = settings("tsdb.hbase.compression", Algorithm.SNAPPY.getName)
 
   override val reduceLimit: Int = Int.MaxValue
 
   override val needCheckSchema: Boolean = true
 
-  val minHBaseScanPartitions: Int = sparkConf.getInt("analytics.tsdb.spark.min-hbase-scan-partitions", 50)
+  val minHBaseScanPartitions: Int = settings("analytics.tsdb.spark.min-hbase-scan-partitions", 50)
 
-  override val dbEngine: String = sparkConf.get("analytics.tsdb.db-engine", "hbase")
+  override val dbEngine: String = settings("analytics.tsdb.db-engine", "hbase")
 }

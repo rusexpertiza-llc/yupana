@@ -26,9 +26,11 @@ trait TsdbSparkTest extends AnyFlatSpecLike with Matchers with SharedSparkSessio
 
     val config =
       new Config(
-        sc.getConf
-          .set("hbase.zookeeper", s"localhost:$getZkPort")
-          .set("tsdb.hbase.compression", "none")
+        SparkConfSettings(
+          sc.getConf
+            .set("hbase.zookeeper", s"localhost:$getZkPort")
+            .set("tsdb.hbase.compression", "none")
+        )
       )
 
     val tsdbSpark = new TsdbSparkBase(sc, identity, config, SchemaRegistry.defaultSchema)() {

@@ -16,13 +16,13 @@
 
 package org.yupana.spark
 
-import org.apache.spark.SparkConf
+import org.yupana.settings.Settings
 
-class EtlConfig(sparkConf: SparkConf) extends Config(sparkConf) {
+class EtlConfig(settings: Settings) extends Config(settings) {
   val hbaseWriteBufferSize: Option[Long] =
-    sparkConf.getOption("hbase.write.buffer").map(_.trim).filter(_.nonEmpty).map(_.toLong)
+    settings.opt[String]("hbase.write.buffer").map(_.trim).filter(_.nonEmpty).map(_.toLong)
 
-  val putIntoInvertedIndex: Boolean = sparkConf.getBoolean("tsd.etl.load-inverted-index", defaultValue = false)
+  val putIntoInvertedIndex: Boolean = settings("tsd.etl.load-inverted-index", default = false)
 
   override val putEnabled: Boolean = true
 }
