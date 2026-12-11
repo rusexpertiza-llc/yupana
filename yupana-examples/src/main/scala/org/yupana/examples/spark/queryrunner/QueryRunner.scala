@@ -26,7 +26,7 @@ import org.yupana.core.sql.parser.{ Select, SqlParser }
 import org.yupana.examples.ExampleSchema
 import org.yupana.examples.spark.TsdbSpark
 import org.yupana.hbase.ChangelogDaoHBase
-import org.yupana.spark.{ ResultRDD, SparkConfUtils, SparkDictionaryProvider, TsDaoHBaseSpark }
+import org.yupana.spark.{ ResultRDD, SparkConfSettings, SparkConfUtils, SparkDictionaryProvider, TsDaoHBaseSpark }
 
 object QueryRunner {
 
@@ -34,7 +34,9 @@ object QueryRunner {
     val sparkConf: SparkConf = new SparkConf()
     SparkConfUtils.removeSparkPrefix(sparkConf)
 
-    val config = new QueryRunnerConfig(sparkConf)
+    val settings = SparkConfSettings(sparkConf)
+
+    val config = new QueryRunnerConfig(settings)
     val spark = SparkSession.builder().config(sparkConf).getOrCreate()
 
     val sparkDao: TSDao[RDD, Long] =

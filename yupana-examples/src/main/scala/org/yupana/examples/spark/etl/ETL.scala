@@ -25,7 +25,7 @@ import org.yupana.core.auth.TsdbRole.ReadWrite
 import org.yupana.core.auth.YupanaUser
 import org.yupana.examples.ExampleSchema
 import org.yupana.schema._
-import org.yupana.spark.{ EtlConfig, EtlContext, SparkConfUtils }
+import org.yupana.spark.{ EtlConfig, EtlContext, SparkConfSettings, SparkConfUtils }
 
 import java.time.ZoneOffset
 
@@ -36,8 +36,9 @@ object ETL extends StrictLogging {
     val conf = new SparkConf().setAppName("Yupana-ETL")
     SparkConfUtils.removeSparkPrefix(conf)
     val sc = SparkContext.getOrCreate(conf)
+    val settings = SparkConfSettings(conf)
 
-    val cfg = new EtlConfig(conf)
+    val cfg = new EtlConfig(settings)
 
     val ctx = new EtlContext(cfg, ExampleSchema.schema)
 
